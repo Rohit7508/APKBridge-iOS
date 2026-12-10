@@ -1,4 +1,5 @@
 import Accelerate
+import CoreMedia
 import CoreVideo
 import Foundation
 
@@ -90,7 +91,6 @@ final class FlickerEngine {
         lock.lock()
         let samples = lumaSamples
         let times = timestamps
-        let rows = rowProfile
         let grid = waveformGrid
         let clip = clippedPercent
         let crush = crushedPercent

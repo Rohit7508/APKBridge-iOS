@@ -54,7 +54,7 @@ private struct ProCameraView: View {
                     ZStack {
                         CameraPreview(session: camera.session)
                         if camera.filterEnabled, let filteredFrame = camera.filteredFrame {
-                            Image(decorative: filteredFrame, scale: 1, orientation: .up, label: Text("Filtered preview"))
+                            Image(filteredFrame, scale: 1, orientation: .up, label: Text("Filtered preview"))
                                 .resizable()
                                 .scaledToFill()
                         }
