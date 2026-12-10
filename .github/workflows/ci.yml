@@ -74,12 +74,27 @@ jobs:
           fi
           echo "Built unsigned app at: $APP"
           mkdir -p out/Payload && cp -R "$APP" out/Payload/
+      - name: Run Camera Lab unit tests
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild test -project APKBridge.xcodeproj -scheme APKBridge \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee ../ios_test.log
       - name: Upload build log (always)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ios-build-log
           path: ios_build.log
+          if-no-files-found: warn
+      - name: Upload test log (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-log
+          path: ios_test.log
           if-no-files-found: warn
       - name: Upload unsigned .app (only if produced)
         uses: actions/upload-artifact@v4

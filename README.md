@@ -50,3 +50,14 @@ material, credentials, and private application-analysis reports.
 ## Remote Android — real DCR login and features on iPhone
 
 The optional **Remote Android** screen connects through a certificate-pinned HTTPS pairing flow to your own Android phone, using `remote_host/` on a trusted computer. DCR **runs on the Android phone** (with its normal authentication, Android services and hardware checks), and the iPhone shows its screen and sends touch input. This does **not** make the Android APK execute natively on iOS. No modified DCR APK or credentials are committed. See [`remote_host/README.md`](remote_host/README.md), [`docs/REMOTE_ANDROID_STATUS.md`](docs/REMOTE_ANDROID_STATUS.md) and [`docs/KSIGN_STATIC_ANALYSIS.md`](docs/KSIGN_STATIC_ANALYSIS.md).
+
+## Camera Lab
+
+The iOS host also includes an isolated native Camera Lab module under
+`ios/CameraLab/`. It uses `AVCapturePhotoOutput` for original photo data,
+`AVCaptureMovieFileOutput` for native video, and keeps live Core Image looks in
+the preview path only. The analyzer decodes 8-bit and 10-bit YUV range values,
+resamples timestamped frames before FFT analysis, reports dropped-frame and
+aliasing warnings, and gates ProRes on the active device format plus codec
+availability. Camera measurements are estimates; high-frequency PWM still needs
+a photodiode for calibrated results.
