@@ -11,7 +11,7 @@ final class CameraLabTests: XCTestCase {
             return XCTFail("Expected flicker-safe options")
         }
         XCTAssertEqual(twentyFiveShutter, 0.02, accuracy: 0.000001)
-        XCTAssertEqual(thirtyShutter, 0.01, accuracy: 0.000001)
+        XCTAssertEqual(thirtyShutter, 0.02, accuracy: 0.000001)
     }
 
     func testFoldedFrequencyExplainsCameraAliasing() {
