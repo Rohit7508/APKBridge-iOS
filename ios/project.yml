@@ -19,15 +19,11 @@ targets:
     info:
       path: APKBridge/Info.plist
       properties:
-        NSCameraUsageDescription: "Camera Lab uses the camera for native photos, video, and light-flicker analysis."
-        NSMicrophoneUsageDescription: "Camera Lab records microphone audio with videos when enabled."
-        NSPhotoLibraryAddUsageDescription: "Camera Lab saves original captured photos and videos to Photos."
         NSLocalNetworkUsageDescription: "Connect to your authorized Android host on the local network."
         NSAppTransportSecurity:
           NSAllowsArbitraryLoadsInWebContent: true # Restricted to certificate-pinned HTTPS WKWebView
     sources:
       - path: APKBridge                      # Swift sources
-      - path: CameraLab                       # Native camera and flicker analysis
       - path: APKBridgeRuntimeBridge         # bridging header
       - path: ../runtime/src/bridge.cpp      # C++ core (compiled into the app)
       - path: ../runtime/include             # headers only
@@ -44,24 +40,3 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
-  CameraLabTests:
-    type: bundle.unit-test
-    platform: iOS
-    deploymentTarget: "16.0"
-    sources:
-      - path: CameraLabTests
-    dependencies:
-      - target: APKBridge
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.apkbridge.cameralab.tests
-
-schemes:
-  APKBridge:
-    build:
-      targets:
-        APKBridge: all
-        CameraLabTests: [test]
-    test:
-      targets:
-        - name: CameraLabTests

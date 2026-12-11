@@ -37,11 +37,6 @@ struct ContentView: View {
                         Label("Remote Android", systemImage: "display")
                     }
                 }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    NavigationLink { CameraLabRootView() } label: {
-                        Label("Camera Lab", systemImage: "camera.aperture")
-                    }
-                }
                 ToolbarItem(placement: .primaryAction) {
                     Button { showImporter = true } label: { Image(systemName: "plus") }
                 }
